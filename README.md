@@ -117,9 +117,3 @@ Stage reports are in [`backend/migration/reports/`](backend/migration/reports/).
 ## Migration Agent
 
 The Java migration agent and its repository instructions/skills are in `backend/.github/`. Migration settings and read-only validation scripts are in `backend/migration/config/` and `backend/migration/scripts/`.
-
-## Security and Publishing Notes
-
-- Review `backend/src/main/resources/application.properties` before publishing. The tracked configuration currently contains database credential/key material. Do not publish live secrets; rotate any real credentials and move configuration to environment variables or a secret manager. Because the file appears in Git history, changing only the current file does not erase historical values.
-- The backend has an application-level login flow but no Spring Security configuration or password hashing was found. Do not treat it as production-ready authentication without a separate security review.
-- Do not commit `.idea/` or session-only `backend/prompts.md` files. Commit the migration reports and agent files only if you want that project documentation and workflow shared with collaborators.
