@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 import com.backend.model.Login;
 import com.backend.model.User;
 
-@Service
-public class UserDaoImpl{
+@Service("userDataService")
+public class UserDataService{
 
     @Autowired
     private UserDao userDao;

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.backend.dao.UserDaoImpl;
+import com.backend.dao.UserDataService;
 import com.backend.model.User;
 
 @RestController
@@ -16,7 +16,7 @@ import com.backend.model.User;
 public class RegistrationController {
 
 	@Autowired
-	private UserDaoImpl userDao;
+	private UserDataService userDao;
 
 	@RequestMapping("/api/register")
 	public User showRegister() {

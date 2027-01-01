@@ -1,7 +1,7 @@
 package com.backend.model;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity(name = "cart")
 public class Cart {
