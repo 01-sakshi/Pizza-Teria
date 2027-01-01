@@ -10,7 +10,7 @@ Pizza-Teria is a restaurant and food-ordering application with an Angular fronte
 - `backend/migration/` - staged Java/Spring migration configuration, scripts, and reports.
 - `backend/.github/` - repository-specific Copilot migration agent and skills.
 
-The active Maven build is `backend/pom.xml`. `backend/bin/` contains a separate legacy application copy with its own old POM; it is not part of the active Maven reactor or the migration described here.
+The active Maven build is `backend/pom.xml`.
 
 ## Technology
 
