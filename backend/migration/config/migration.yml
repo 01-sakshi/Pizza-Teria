@@ -1,0 +1,161 @@
+```yaml
+project:
+  name: java-spring-migration
+
+  source:
+    java: 8
+    spring_boot: "2.3.9.RELEASE"
+
+  target:
+    java: 25
+    spring_boot:
+      major: 4
+      version_strategy: latest-stable-compatible
+      allow_snapshots: false
+      allow_milestones: false
+      allow_release_candidates: false
+
+migration:
+  mode: sequential
+  require_approval: true
+  stop_on_failure: true
+  preserve_business_logic: true
+  preserve_api_contracts: true
+  preserve_database_schema: true
+  preserve_existing_tests: true
+
+  stages:
+
+    - id: baseline-analysis
+      java: 8
+      spring_boot: "2.3.9.RELEASE"
+      action: analyse
+      read_only: true
+      require_validation: true
+
+    - id: spring-boot-27
+      java: 8
+      spring_boot: "2.7.18"
+      action: upgrade-spring-boot
+      require_approval: true
+
+    - id: java-11
+      java: 11
+      spring_boot: "2.7.18"
+      action: upgrade-java
+      require_approval: true
+
+    - id: java-17
+      java: 17
+      spring_boot: "2.7.18"
+      action: upgrade-java
+      require_approval: true
+
+    - id: spring-boot-35
+      java: 17
+      spring_boot: "3.5.x"
+      action: upgrade-spring-boot
+      version_strategy: latest-stable-compatible
+      require_approval: true
+
+    - id: java-21
+      java: 21
+      spring_boot: "3.5.x"
+      action: upgrade-java
+      require_approval: true
+
+    - id: java-25
+      java: 25
+      spring_boot: "3.5.x"
+      action: upgrade-java
+      require_approval: true
+
+    - id: spring-boot-4
+      java: 25
+      spring_boot:
+        major: 4
+        version_strategy: latest-stable-compatible
+      action: upgrade-spring-boot
+      migration_type: major-version
+      require_approval: true
+      require_compatibility_review: true
+      require_dependency_review: true
+      require_configuration_review: true
+      require_security_review: true
+
+validation:
+  check_jdk: true
+  check_build_tool: true
+  check_build_tool_runtime: true
+  check_compiler_target: true
+  check_dependency_tree: true
+  dependency_analysis: true
+  compile: true
+  unit_tests: true
+  integration_tests: true
+  application_startup: true
+  security_validation: true
+  api_contract_validation: true
+  database_compatibility: true
+  configuration_validation: true
+  compare_with_baseline: true
+
+  stop_if:
+    compilation_fails: true
+    critical_tests_fail: true
+    dependency_conflicts_exist: true
+    incompatible_dependencies_exist: true
+    application_startup_fails: true
+    api_contract_changes_detected: true
+    unresolved_security_regressions_exist: true
+
+spring_boot_4:
+  enabled: true
+  source_major_version: 3
+  target_major_version: 4
+
+  version_resolution:
+    strategy: latest-stable-compatible
+    reject_snapshots: true
+    reject_milestones: true
+    reject_release_candidates: true
+    verify_official_release_metadata: true
+    verify_java_compatibility: true
+
+  checks:
+    review_spring_framework_7: true
+    review_jakarta_ee_11: true
+    review_servlet_6_1: true
+    review_hibernate_compatibility: true
+    review_spring_security_compatibility: true
+    review_spring_data_compatibility: true
+    review_jackson_3_migration: true
+    review_boot_starter_modularization: true
+    review_configuration_property_changes: true
+    review_removed_apis: true
+    review_deprecated_apis: true
+    review_third_party_libraries: true
+    review_observability: true
+    review_build_plugins: true
+
+  properties_migrator:
+    temporarily_allowed: true
+    remove_after_migration: true
+
+git:
+  inspect_working_tree_before_changes: true
+  create_migration_branch: true
+  branch_per_stage: true
+  commit_after_success: true
+  require_approval_before_commit: true
+  never_push_without_approval: true
+
+reports:
+  directory: migration/reports
+  generate_stage_reports: true
+  generate_final_report: true
+  include_dependency_changes: true
+  include_api_changes: true
+  include_configuration_changes: true
+  include_test_results: true
+  include_unresolved_issues: true
